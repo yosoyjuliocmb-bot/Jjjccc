@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c4a6e" />
+  <title>Clave 0307-17 A&amp;C-el faro de Santander</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #0ea5e9;
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.16);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.18);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.16);
+      --off: #64748b;
+      --off-bg: rgba(100, 116, 139, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0c4a6e, #0f172a);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-title { font-size: 1.12rem; font-weight: 800; margin: 0; user-select: none; }
+    .brand-sub { font-size: 0.8rem; color: #bae6fd; margin-top: 2px; user-select: none; }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sync-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      user-select: none;
+    }
+
+    .admin-active-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid #4ade80;
+      color: #dcfce7;
+      display: none;
+      cursor: pointer;
+    }
+
+    main { padding: 14px; max-width: 920px; margin: 0 auto; }
+
+    .summary-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .creator-panel {
+      background: #0b1220;
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .bitacora-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .bitacora-item {
+      background: #1e293b;
+      border-left: 3px solid #38bdf8;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    .bitacora-hora {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    @media (min-width: 560px) {
+      .stats-row { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stats-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border-radius: 10px;
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+    }
+
+    .stat strong { display: block; font-size: 1.08rem; }
+    .stat span { font-size: 0.72rem; color: var(--muted); }
+
+    .toolbar, .ficha-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .tabs-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+
+    .tab-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38bdf8;
+      color: var(--text);
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--accent);
+    }
+
+    button.btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary { background: #334155; }
+    button.danger { background: var(--red); }
+    button.success { background: var(--green); }
+    button.ghost { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .ficha {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .ficha.estado-verde { border-color: var(--green); background: linear-gradient(180deg, var(--green-bg), var(--card)); }
+    .ficha.estado-rojo { border-color: var(--red); background: linear-gradient(180deg, var(--red-bg), var(--card)); }
+    .ficha.estado-pendiente { border-color: var(--amber); background: linear-gradient(180deg, var(--amber-bg), var(--card)); }
+    .ficha.estado-descanso { border-color: var(--off); background: linear-gradient(180deg, var(--off-bg), var(--card)); opacity: 0.92; }
+
+    .ficha-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-verde { background: var(--green); color: #fff; }
+    .badge-rojo { background: var(--red); color: #fff; }
+    .badge-pendiente { background: var(--amber); color: #fff; }
+    .badge-descanso { background: var(--off); color: #fff; }
+
+    .no-participa-msg {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px dashed #64748b;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .puntos-lista { margin-top: 10px; display: grid; gap: 6px; }
+
+    .punto-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .punto-item.listo {
+      border-color: rgba(22, 163, 74, 0.65);
+      background: rgba(22, 163, 74, 0.12);
+    }
+
+    .punto-nombre { font-size: 0.8rem; font-weight: 700; color: #f8fafc; }
+    .punto-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    .campos { margin-top: 10px; display: grid; gap: 8px; }
+
+    select, input[type="text"], input[type="password"], input[type="date"], input[type="month"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .meta-small { font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
+    .status-note { font-size: 0.78rem; color: #7dd3fc; margin-top: 8px; font-weight: 600; }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border-radius: 0;
+      padding: 11px 2px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: #38bdf8; background: rgba(14, 165, 233, 0.12); }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-top: 8px; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: 7px 6px; text-align: left; }
+    .data-table th { background: var(--card-2); color: #bae6fd; font-weight: 800; }
+
+    .ranking-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ranking-card.top-1 {
+      border-color: #facc15;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), var(--card-2));
+    }
+
+    .puesto-pill {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+      background: #334155;
+    }
+
+    .top-1 .puesto-pill { background: #eab308; color: #0f172a; }
+
+    .bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #facc15);
+      border-radius: 999px;
+    }
+
+    .venta-row {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .venta-inputs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .venta-inputs input[type="number"] { width: 78px; text-align: center; font-weight: 800; }
+
+    .claves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .clave-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .clave-item label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      width: 100%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .blackout-screen {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      color: #f8fafc;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 90;
+    }
+
+    .blackout-screen.open { display: flex; }
+
+    .blackout-laugh {
+      font-size: 2.1rem;
+      margin: 10px 0;
+      letter-spacing: 2px;
+      color: #facc15;
+    }
+
+    .blackout-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      max-width: 400px;
+      line-height: 1.4;
+    }
+
+    .blackout-timer {
+      margin-top: 14px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid #ef4444;
+      padding: 10px 16px;
+      border-radius: 12px;
+      max-width: 390px;
+    }
+
+    .thumbs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .thumbs-grid img { width: 100%; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+    .banner-info {
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid #38bdf8;
+      color: #e0f2fe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .banner-alerta {
+      background: rgba(217, 119, 6, 0.18);
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chat-msg {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    .chat-msg.admin-msg {
+      border-color: #38bdf8;
+      background: rgba(14, 165, 233, 0.14);
+    }
+
+    .chat-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="tituloApp" class="brand-title">Clave 0307-17 A&amp;C-el faro de Santander</h1>
+    <div id="subtituloApp" class="brand-sub">Estación G500 · 6 cajeros · Limpieza, Pase de Lista y Ventas de Aceites</div>
+    <div class="header-badges">
+      <span id="syncStatus" class="sync-pill">Respaldo local activo</span>
+      <span id="adminActiveTag" class="admin-active-tag">Admin activo (Salir)</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- PANEL MODO OCULTO -->
+    <div id="panelCreadorOculto" class="creator-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>Modo Oculto</strong>
+        <button id="btnSalirCreador" type="button" class="btn-sm secondary">Salir de modo oculto</button>
+      </div>
+      <div class="meta-small">
+        Control total de movimientos, comentarios, importación CSV desde Excel, respaldos y restauración de claves.
+      </div>
+
+      <div class="ficha-actions">
+        <button id="btnRestaurarClavesFabrica" type="button" class="ghost">Restaurar claves</button>
+        <button id="btnExportarRespaldoJSON" type="button" class="secondary">Exportar respaldo (.json)</button>
+        <input id="inputRespaldoJSON" type="file" accept=".json,application/json" style="display:none;" />
+        <button id="btnImportarRespaldoJSON" type="button" class="ghost">Cargar respaldo (.json)</button>
+        <button id="btnLimpiarBitacora" type="button" class="danger">Limpiar bitácora</button>
+      </div>
+
+      <div class="campos" style="margin-top:12px;">
+        <div class="meta-small" style="color:#bae6fd; font-weight:700;">
+          Importar Asistencias desde Excel/CSV (columnas: <code>fecha,turno,cajero,estado</code>)
+        </div>
+        <input id="inputCsvAsistencia" type="file" accept=".csv,text/csv" />
+      </div>
+
+      <div class="campos" style="margin-top:12px;">
+        <div class="meta-small" style="color:#bae6fd; font-weight:700;">
+          Importar Ventas de Aceites desde Excel/CSV (columnas: <code>fecha,cajero,vendido,meta,descanso</code>)
+        </div>
+        <input id="inputCsvVentas" type="file" accept=".csv,text/csv" />
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong>Bitácora de actividad (quién entra, qué mueven y qué dicen)</strong>
+        <div id="listaBitacoraOculta" class="bitacora-box"></div>
+      </div>
+    </div>
+
+    <!-- 1. LIMPIEZA -->
+    <section id="view-limpieza" class="section-view">
+      <div id="limpiezaDiaAviso" class="banner-info" style="display:none;"></div>
+
+      <div id="avisoMotivadorLimpieza" class="banner-alerta">
+        <span id="textoMotivadorLimpieza">Revisando avance de limpieza...</span>
+        <button id="btnSonarAviso" type="button" class="btn-sm secondary">Probar aviso</button>
+      </div>
+
+      <div class="summary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Limpieza (Miércoles y Domingos · 2 Mañana + 2 Tarde = 4)</strong>
+          <span id="limpiezaResumenTexto" class="status-note" style="margin:0;">0 / 4 listos</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><strong id="limpVerde" style="color:#4ade80;">0</strong><span>En verde</span></div>
+          <div class="stat"><strong id="limpRojo" style="color:#f87171;">0</strong><span>En rojo</span></div>
+          <div class="stat"><strong id="limpPendiente" style="color:#fbbf24;">0</strong><span>Pendientes</span></div>
+          <div class="stat"><strong id="limpFuera" style="color:#cbd5e1;">0</strong><span>No les toca hoy</span></div>
+        </div>
+
+        <div id="toolbarLimpiezaAdmin" class="toolbar" style="display:none;">
+          <button id="btnRotarLimpieza" type="button" class="secondary">Rotar paquetes (4 activos)</button>
+          <button id="btnCerrarLimpiezaRojo" type="button" class="danger">Marcar incompletos en rojo</button>
+          <button id="btnReiniciarLimpieza" type="button" class="ghost">Reiniciar día</button>
+        </div>
+      </div>
+
+      <div id="panelClavesAdmin" class="summary-box" style="border-color:#0ea5e9; display:none;">
+        <strong>Configurar contraseñas de tarjetas (Administrador)</strong>
+        <div class="meta-small">Asigna o cambia la clave de cada tarjeta para proteger sus evidencias de limpieza.</div>
+        <div id="listaClavesAdmin" class="claves-grid"></div>
+        <div class="ficha-actions">
+          <button id="btnGuardarClavesTarjetas" type="button" class="success">Guardar contraseñas</button>
+        </div>
+      </div>
+
+      <div id="gridLimpieza" class="grid-6"></div>
+
+      <div class="summary-box" style="margin-top:14px;">
+        <strong>Avisos y recados de limpieza</strong>
+        <div class="meta-small">El administrador puede mandar recordatorios de tiempo o limpieza y el equipo puede dejar recados.</div>
+        <div id="chatLimpiezaLista" class="chat-box"></div>
+        <div class="campos">
+          <select id="chatRemitente">
+            <option value="Administrador">Administrador</option>
+            <option value="Ana">Ana</option>
+            <option value="Julio">Julio</option>
+            <option value="Alma">Alma</option>
+            <option value="Fátima">Fátima</option>
+            <option value="Xochitl">Xochitl</option>
+            <option value="Karla">Karla</option>
+          </select>
+          <input id="chatMensajeInput" type="text" placeholder="Escribe un aviso o recado (ej. Ya pasó buen rato y faltan fotos)..." />
+          <button id="btnEnviarChatLimpieza" type="button">Enviar recado</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PASE DE LISTA -->
+    <section id="view-lista" class="section-view active">
+      <div class="summary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Pase de Lista Diario</strong>
+          <input id="fechaLista" type="date" style="width:auto;" />
+        </div>
+        <div class="meta-small">
+          Detección automática al marcar <strong>Entrada</strong> (±1 hora): Mañana <code>06:00–08:00</code> · Tarde <code>13:00–15:00</code> · Noche <code>19:00–21:00</code>. Al iniciar el nuevo ciclo de medianoche, el turno de Noche se registra en automático como asistencia.
+        </div>
+
+        <div class="tabs-3">
+          <button type="button" id="tabLista-Manana" class="tab-btn active">Mañana</button>
+          <button type="button" id="tabLista-Tarde" class="tab-btn">Tarde</button>
+          <button type="button" id="tabLista-Noche" class="tab-btn">Noche</button>
+        </div>
+
+        <div class="stats-row-3">
+          <div class="stat"><strong id="cntListaManana" style="color:#4ade80;">0</strong><span>Trabajaron Mañana</span></div>
+          <div class="stat"><strong id="cntListaTarde" style="color:#38bdf8;">0</strong><span>Trabajaron Tarde</span></div>
+          <div class="stat"><strong id="cntListaNoche" style="color:#c084fc;">0</strong><span>Trabajaron Noche</span></div>
+        </div>
+
+        <div id="toolbarListaAdmin" class="toolbar" style="display:none;">
+          <button type="button" id="btnCorteMedianoche" class="secondary">Ejecutar corte / iniciar ciclo</button>
+          <button type="button" id="btnCerrarHorarioAdmin" class="danger">Cerrar horario</button>
+        </div>
+      </div>
+
+      <div id="gridLista" class="grid-6"></div>
+    </section>
+
+    <!-- 3. VENTAS DE ACEITES -->
+    <section id="view-ventas" class="section-view">
+      <div class="summary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Gráfica de Aceites — Cortes Mensuales desde el Día 1</strong>
+          <input id="mesVentas" type="month" style="width:auto;" />
+        </div>
+        <div id="rangoBloqueTexto" class="meta-small">Corte mensual activo</div>
+
+        <div class="tabs-2">
+          <button type="button" id="subtabVentasBloque" class="tab-btn active">Corte por Días (Mes)</button>
+          <button type="button" id="subtabVentasRanking" class="tab-btn">Gráfica y Acumulado del Mes</button>
+        </div>
+
+        <div class="stats-row-3">
+          <div class="stat"><strong id="totalVentasMes" style="color:#facc15;">0</strong><span>Ventas Global (Mes)</span></div>
+          <div class="stat"><strong id="totalMetaMes" style="color:#38bdf8;">0</strong><span>Meta / Por vender (Mes)</span></div>
+          <div class="stat"><strong id="totalDifMes" style="color:#4ade80;">0</strong><span>Faltan o sobran (Mes)</span></div>
+        </div>
+      </div>
+
+      <div id="bloqueVentasDias" class="summary-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Bloques de 7 días desde el día 1 del mes</strong>
+          <select id="selectBloqueMes" style="width:auto;"></select>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr id="theadBloqueVentas"></tr>
+            </thead>
+            <tbody id="tbodyBloqueVentas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="bloqueVentasRanking" class="summary-box" style="display:none;">
+        <strong>Gráfica de Aceites del Mes por Cajero</strong>
+        <div class="meta-small">Positivo = sobran / cumplen · Negativo = faltan</div>
+        <div id="listaRankingMes" style="margin-top:10px;"></div>
+      </div>
+
+      <div id="panelCapturaVentasAdmin" class="summary-box" style="border-color:#0ea5e9; display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong>Captura por Fecha (Administrador)</strong>
+          <input id="fechaCapturaVentas" type="date" style="width:auto;" />
+        </div>
+        <div class="meta-small">
+          Registra o edita la cantidad vendida y la meta variable (<code>Por vender</code>) de ese día para cada cajero.
+        </div>
+        <div id="listaCapturaVentas" style="margin-top:10px;"></div>
+        <div class="ficha-actions">
+          <button id="btnGuardarVentasDia" type="button" class="success">Guardar registro del día</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUEJAS Y REPORTES -->
+    <section id="view-quejas" class="section-view">
+      <div class="summary-box">
+        <strong>Quejas y Reportes</strong>
+        <div class="campos">
+          <select id="quejaTipo">
+            <option value="limpieza">Falta de limpieza</option>
+            <option value="dano">Cosa dañada / Falla de equipo</option>
+            <option value="estado">Mal estado general</option>
+          </select>
+          <select id="quejaPersona">
+            <option value="General">General / No aplica</option>
+            <option value="Ana">Ana</option>
+            <option value="Julio">Julio</option>
+            <option value="Alma">Alma</option>
+            <option value="Fátima">Fátima</option>
+            <option value="Xochitl">Xochitl</option>
+            <option value="Karla">Karla</option>
+          </select>
+          <input id="quejaArea" type="text" placeholder="Área o lugar (ej. Isla A, Bocatomas diésel...)" />
+          <textarea id="quejaDesc" rows="3" placeholder="Describe qué ocurrió..."></textarea>
+          <input id="quejaFotosInput" type="file" accept="image/*" capture="environment" multiple />
+          <div id="quejaPreview" class="thumbs-grid"></div>
+          <button id="btnPublicarQueja" type="button" class="danger">Publicar reporte</button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <strong>Historial de reportes</strong>
+        <div id="listaQuejas" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. AYUDA -->
+    <section id="view-ayuda" class="section-view">
+      <div class="summary-box">
+        <strong>Guía rápida de uso</strong>
+        <div class="meta-small" style="line-height:1.5; margin-top:8px;">
+          • <strong>Limpieza:</strong> Se muestra en automático miércoles y domingos para los 4 cajeros de Mañana (2) y Tarde (2). Cada tarjeta tiene contraseña para que nadie más suba o borre evidencias.<br/>
+          • <strong>Pase de lista:</strong> Al tocar <em>Entrada</em>, abre la cámara del teléfono para tomar foto al biométrico/hora y detecta automáticamente el turno con ±1 hora de tolerancia.<br/>
+          • <strong>Ventas:</strong> Los bloques inician el día 1 de cada mes y avanzan cada 7 días dentro del mismo mes. Calcula automáticamente <em>Ventas Global</em> y <em>Faltan o sobran</em>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="nav-limpieza" type="button" class="nav-btn">Limpieza</button>
+    <button id="nav-lista" type="button" class="nav-btn active">Lista</button>
+    <button id="nav-ventas" type="button" class="nav-btn">Ventas</button>
+    <button id="nav-quejas" type="button" class="nav-btn">Quejas</button>
+    <button id="nav-ayuda" type="button" class="nav-btn">Ayuda</button>
+  </nav>
+
+  <!-- PANTALLA NEGRA DE BROMA CON CUENTA REGRESIVA EN ROJO -->
+  <div id="pantallaNegraOculta" class="blackout-screen">
+    <div class="blackout-title">¿Qué esperabas encontrar aquí?</div>
+    <div class="blackout-laugh">JAJAJA 😄</div>
+    <div id="textoCronometroBroma" class="blackout-timer">AUTODESTRUCCIÓN EN: 5s</div>
+    <button id="btnVolverDePantallaNegra" type="button" class="secondary" style="margin-top:18px; display:none;">Regresar</button>
+  </div>
+
+  <!-- MODAL CONTRASEÑA DE TARJETA -->
+  <div id="modalClaveTarjeta" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalClaveTarjetaTitulo" style="margin-top:0;">Clave de tarjeta</h3>
+      <div id="modalClaveTarjetaSub" class="meta-small">Ingresa la clave asignada para gestionar evidencias de esta tarjeta.</div>
+      <div class="campos">
+        <input id="inputClaveTarjeta" type="password" placeholder="Clave de la tarjeta" />
+        <div id="errorClaveTarjeta" class="meta-small" style="color:#f87171;"></div>
+      </div>
+      <div class="ficha-actions" style="margin-top:14px;">
+        <button id="btnConfirmarClaveTarjeta" type="button" class="success">Desbloquear</button>
+        <button id="btnCancelarClaveTarjeta" type="button" class="secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CÁMARA / EVIDENCIA LIMPIEZA Y PASE DE LISTA -->
+  <div id="modalFoto" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalFotoTitulo" style="margin-top:0;">Tomar foto evidencia</h3>
+      <div id="modalFotoSub" class="meta-small">Se abrirá la cámara del teléfono para tomar la foto con fecha y hora.</div>
+      <div class="campos">
+        <input id="inputFotoArchivo" type="file" accept="image/*" capture="environment" />
+        <img id="previewFotoModal" src="" alt="" style="display:none; width:100%; max-height:220px; object-fit:contain; border-radius:10px; border:1px solid var(--border); background:#0b1220;" />
+        <input id="inputNotaModal" type="text" placeholder="Nota opcional..." />
+      </div>
+      <div class="ficha-actions" style="margin-top:14px;">
+        <button id="btnConfirmarFoto" type="button" class="success">Aceptar y guardar</button>
+        <button id="btnCancelarFoto" type="button" class="secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ACCESO (ADMIN O MODO OCULTO) -->
+  <div id="modalAdmin" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalAccesoTitulo" style="margin-top:0;">Acceso Administrador</h3>
+      <div id="modalAccesoSub" class="meta-small">Ingresa la clave para continuar.</div>
+      <div class="campos">
+        <input id="inputClaveAdmin" type="password" placeholder="Contraseña" />
+        <div id="errorClaveAdmin" class="meta-small" style="color:#f87171;"></div>
+      </div>
+      <div class="ficha-actions" style="margin-top:14px;">
+        <button id="btnEntrarAdmin" type="button" class="success">Entrar</button>
+        <button id="btnCerrarModalAdmin" type="button" class="secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "";
+
+    const CAJEROS = ["Ana", "Julio", "Alma", "Fátima", "Xochitl", "Karla"];
+    const CLAVES_TARJETAS = {
+      "Ana": "1101",
+      "Julio": "1102",
+      "Alma": "1103",
+      "Fátima": "1104",
+      "Xochitl": "1105",
+      "Karla": "1106"
+    };
+
+    const PAQUETES_LIMPIEZA = [
+      {
+        titulo: "Turno matutino isla A",
+        puntos: [
+          "Bocatoma 1", "Bocatoma 2", "Bocatoma 3", "Bocatoma descarga",
+          "Motobomba abierta", "Moto bomba cerrada", "Pozo 1", "Pozo 2",
+          "Pozo 3", "Cuarto de basura", "Aceitera", "Dispensador"
+        ]
+      },
+      {
+        titulo: "Turno matutino isla B",
+        puntos: [
+          "Bocatoma 1", "Bocatoma 2", "Bocatoma 3", "Bocatoma 4",
+          "Bocatoma descarga", "Motobomba abierta", "Moto bomba cerrada",
+          "Pozo 1", "Pozo 2", "Pozo 3", "Aceitera", "Dispensador"
+        ]
+      },
+      {
+        titulo: "Turno vespertino isla A",
+        puntos: [
+          "Bocatoma 1", "Bocatoma 2", "Bocatoma 3", "Bocatoma 4",
+          "Bocatoma descarga", "Motobomba abierta", "Moto bomba cerrada",
+          "Cuarto eléctrico", "Aceitera", "Dispensador"
+        ]
+      },
+      {
+        titulo: "Turno vespertino isla B",
+        puntos: [
+          "Pozo 1", "Pozo 2", "Pozo 3", "Pozo 4",
+          "Pozo 5", "Cuarto compresora", "Aceitera", "Dispensador"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "faro_santander_app_v2";
+    const ADMIN_PASS_DEFAULT = "1985";
+    const CREATOR_PASS = "ANATEAMOSIEMPRE";
+
+    let modoModalActual = "admin";
+    let creadorActivo = false;
+    let intervaloBroma = null;
+
+    function hoyISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function ahoraLegible() {
+      return new Date().toLocaleString("es-MX", { hour12: true });
+    }
+
+    function registrarBitacora(texto) {
+      if (!Array.isArray(state.bitacora)) state.bitacora = [];
+      state.bitacora.unshift({
+        texto,
+        hora: ahoraLegible()
+      });
+      state.bitacora = state.bitacora.slice(0, 150);
+    }
+
+    function renderBitacora() {
+      const box = document.getElementById("listaBitacoraOculta");
+      if (!box) return;
+      const items = state.bitacora || [];
+      if (!items.length) {
+        box.innerHTML = `<div class="meta-small">Sin registros en la bitácora todavía.</div>`;
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="bitacora-item">
+          <span class="bitacora-hora">${it.hora}</span>
+          <div>${it.texto}</div>
+        </div>
+      `).join("");
+    }
+
+    function esDiaLimpieza(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const day = new Date(y, m - 1, d).getDay();
+      return day === 0 || day === 3;
+    }
+
+    function detectarTurnoPorHora(dateObj = new Date()) {
+      const mins = dateObj.getHours() * 60 + dateObj.getMinutes();
+      if (mins >= 360 && mins <= 480) return "Manana";
+      if (mins >= 780 && mins <= 900) return "Tarde";
+      if (mins >= 1140 && mins <= 1260) return "Noche";
+      return null;
+    }
+
+    function reproducirAvisoSonoro(tipo = "alerta") {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(tipo === "exito" ? 784 : 587.33, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch {}
+    }
+
+    function reproducirRisaPantallaNegra() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notas = [523.25, 659.25, 523.25, 783.99];
+        notas.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const inicio = ctx.currentTime + idx * 0.13;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, inicio);
+          gain.gain.setValueAtTime(0.09, inicio);
+          gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(inicio);
+          osc.stop(inicio + 0.12);
+        });
+      } catch {}
+    }
+
+    function activarPantallaNegraBroma() {
+      clearInterval(intervaloBroma);
+      const screen = document.getElementById("pantallaNegraOculta");
+      const timerEl = document.getElementById("textoCronometroBroma");
+      const btnVolver = document.getElementById("btnVolverDePantallaNegra");
+
+      let seg = 5;
+      timerEl.textContent = `AUTODESTRUCCIÓN EN: ${seg}s`;
+      btnVolver.style.display = "none";
+      screen.classList.add("open");
+      reproducirRisaPantallaNegra();
+
+      intervaloBroma = setInterval(() => {
+        seg--;
+        if (seg > 0) {
+          timerEl.textContent = `AUTODESTRUCCIÓN EN: ${seg}s`;
+        } else {
+          clearInterval(intervaloBroma);
+          timerEl.textContent = "¡BUM! Mentira, aquí no se destruye nada 😂";
+          btnVolver.style.display = "inline-block";
+          reproducirRisaPantallaNegra();
+        }
+      }, 1000);
+    }
+
+    function crearPuntosDesdePaquete(paqueteObj) {
+      return paqueteObj.puntos.map(nombrePunto => ({
+        nombre: nombrePunto,
+        fotos: [],
+        nota: ""
+      }));
+    }
+
+    function estadoInicial() {
+      const fecha = hoyISO();
+      return {
+        isAdmin: false,
+        adminPass: ADMIN_PASS_DEFAULT,
+        forzarLimpiezaVisible: false,
+        fechaLista: fecha,
+        horarioLista: "Manana",
+        clavesTarjetas: { ...CLAVES_TARJETAS },
+        bitacora: [
+          {
+            texto: "Aplicación iniciada y lista para registro de actividad.",
+            hora: ahoraLegible()
+          }
+        ],
+        limpieza: {
+          fecha,
+          inicioJornadaMs: Date.now(),
+          desbloqueadas: {},
+          mensajes: [
+            {
+              autor: "Administrador",
+              esAdmin: true,
+              texto: "Recuerden ir subiendo sus evidencias a tiempo para cerrar su turno sin pendientes.",
+              hora: ahoraLegible()
+            }
+          ],
+          fichas: CAJEROS.map((nombre, idx) => {
+            const turno = idx < 2 ? "Manana" : idx < 4 ? "Tarde" : idx === 4 ? "Noche" : "Descanso";
+            const participa = turno === "Manana" || turno === "Tarde";
+            const paq = PAQUETES_LIMPIEZA[idx % PAQUETES_LIMPIEZA.length];
+            return {
+              id: idx,
+              nombre,
+              clave: CLAVES_TARJETAS[nombre] || "1234",
+              turno,
+              participa,
+              paqueteTitulo: paq.titulo,
+              puntos: crearPuntosDesdePaquete(paq),
+              estado: participa ? "rojo" : "descanso",
+              nota: ""
+            };
+          })
+        },
+        asistencia: {},
+        ventas: {},
+        quejas: [],
+        updatedAt: Date.now()
+      };
+    }
+
+    let state = loadState();
+
+    function normalizarLimpieza(limp, clavesMap) {
+      const baseLimp = estadoInicial().limpieza;
+      if (!limp || !Array.isArray(limp.fichas)) return baseLimp;
+      if (!limp.inicioJornadaMs) limp.inicioJornadaMs = Date.now();
+      if (!limp.desbloqueadas || typeof limp.desbloqueadas !== "object") limp.desbloqueadas = {};
+      if (!Array.isArray(limp.mensajes)) limp.mensajes = baseLimp.mensajes;
+
+      limp.fichas.forEach((f, idx) => {
+        const paqDefault = PAQUETES_LIMPIEZA[idx % PAQUETES_LIMPIEZA.length];
+        const claveGuardada = (clavesMap && clavesMap[f.nombre]) || f.clave || CLAVES_TARJETAS[f.nombre] || "1234";
+        f.clave = claveGuardada;
+        if (!f.paqueteTitulo) f.paqueteTitulo = paqDefault.titulo;
+        if (!Array.isArray(f.puntos) || f.puntos.length === 0) {
+          f.puntos = crearPuntosDesdePaquete(paqDefault);
+        }
+        f.participa = f.turno === "Manana" || f.turno === "Tarde";
+        if (!f.participa) {
+          f.estado = "descanso";
+        } else {
+          const todosConFoto = f.puntos.every(p => Array.isArray(p.fotos) && p.fotos.length > 0);
+          const algunoConFoto = f.puntos.some(p => Array.isArray(p.fotos) && p.fotos.length > 0);
+          if (todosConFoto) f.estado = "verde";
+          else if (algunoConFoto) f.estado = "pendiente";
+          else f.estado = "rojo";
+        }
+      });
+      return limp;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return estadoInicial();
+        const base = estadoInicial();
+        const parsed = { ...base, ...JSON.parse(raw) };
+        parsed.isAdmin = false;
+        if (!Array.isArray(parsed.bitacora)) parsed.bitacora = base.bitacora;
+        parsed.clavesTarjetas = { ...CLAVES_TARJETAS, ...(parsed.clavesTarjetas || {}) };
+        parsed.limpieza = normalizarLimpieza(parsed.limpieza, parsed.clavesTarjetas);
+        return parsed;
+      } catch {
+        return estadoInicial();
+      }
+    }
+
+    async function saveState() {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderBitacora();
+      if (FIREBASE_DB_URL) {
+        try {
+          await fetch(`${FIREBASE_DB_URL}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(state)
+          });
+          document.getElementById("syncStatus").textContent = "Nube y respaldo local activos";
+        } catch {
+          document.getElementById("syncStatus").textContent = "Respaldo local (sin red)";
+        }
+      } else {
+        document.getElementById("syncStatus").textContent = "Respaldo local activo";
+      }
+    }
+
+    function parsearCSV(texto) {
+      const lineas = texto
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+      if (!lineas.length) return [];
+      const sep = lineas[0].includes(";") ? ";" : ",";
+      const rows = lineas.map(l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, "")));
+      const primera = rows[0].map(x => x.toLowerCase());
+      const tieneEncabezado = primera.includes("fecha") || primera.includes("cajero");
+      return tieneEncabezado ? rows.slice(1) : rows;
+    }
+
+    function normalizarTurnoCSV(val) {
+      const v = (val || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (v.startsWith("man")) return "Manana";
+      if (v.startsWith("tar") || v.startsWith("ves")) return "Tarde";
+      if (v.startsWith("noc")) return "Noche";
+      return "Manana";
+    }
+
+    function buscarCajeroCoincidente(nombreRaw) {
+      const lim = (nombreRaw || "").trim().toLowerCase();
+      return CAJEROS.find(c => c.toLowerCase() === lim || c.toLowerCase().startsWith(lim));
+    }
+
+    document.getElementById("inputCsvAsistencia").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !creadorActivo) return;
+      const texto = await file.text();
+      const filas = parsearCSV(texto);
+      let aplicados = 0;
+
+      filas.forEach(cols => {
+        const [fechaRaw, turnoRaw, cajeroRaw, estadoRaw] = cols;
+        if (!fechaRaw || !cajeroRaw) return;
+        const cajero = buscarCajeroCoincidente(cajeroRaw);
+        if (!cajero) return;
+        const fecha = fechaRaw.slice(0, 10);
+        const turno = normalizarTurnoCSV(turnoRaw);
+        const estLim = (estadoRaw || "trabajando").toLowerCase();
+        const estado = ["trabajando", "falta", "descanso", "pendiente"].includes(estLim) ? estLim : "trabajando";
+
+        asegurarDiaLista(fecha);
+        state.asistencia[fecha][turno][cajero] = {
+          estado,
+          entradaHora: estado === "trabajando" ? `Importado CSV (${ahoraLegible()})` : "",
+          salidaHora: "",
+          nota: "Cargado desde Excel/CSV",
+          updatedAt: ahoraLegible()
+        };
+        aplicados++;
+      });
+
+      registrarBitacora(`Importó CSV de asistencias (${file.name}): ${aplicados} registro(s).`);
+      await saveState();
+      renderLista();
+      alert(`Asistencias importadas: ${aplicados} registro(s).`);
+      e.target.value = "";
+    });
+
+    document.getElementById("inputCsvVentas").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !creadorActivo) return;
+      const texto = await file.text();
+      const filas = parsearCSV(texto);
+      let aplicados = 0;
+
+      filas.forEach(cols => {
+        const [fechaRaw, cajeroRaw, vendidoRaw, metaRaw, descansoRaw] = cols;
+        if (!fechaRaw || !cajeroRaw) return;
+        const cajero = buscarCajeroCoincidente(cajeroRaw);
+        if (!cajero) return;
+        const fecha = fechaRaw.slice(0, 10);
+        const vendido = Number(vendidoRaw || 0);
+        const meta = metaRaw !== undefined && metaRaw !== "" ? Number(metaRaw) : 6;
+        const descanso = ["1", "si", "sí", "true", "descanso", "desc"].includes((descansoRaw || "").toLowerCase());
+
+        if (!state.ventas[fecha]) state.ventas[fecha] = {};
+        state.ventas[fecha][cajero] = { vendido, meta, descanso };
+        aplicados++;
+      });
+
+      registrarBitacora(`Importó CSV de ventas (${file.name}): ${aplicados} registro(s).`);
+      await saveState();
+      renderVentas();
+      alert(`Ventas importadas: ${aplicados} registro(s).`);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnExportarRespaldoJSON").addEventListener("click", async () => {
+      if (!creadorActivo) return;
+      registrarBitacora("Exportó archivo de respaldo JSON.");
+      await saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `faro-santander-${hoyISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImportarRespaldoJSON").addEventListener("click", () => {
+      if (!creadorActivo) return;
+      document.getElementById("inputRespaldoJSON").click();
+    });
+
+    document.getElementById("inputRespaldoJSON").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !creadorActivo) return;
+      const reader = new FileReader();
+      reader.onload = async ev => {
+        try {
+          const importado = JSON.parse(ev.target.result);
+          const base = estadoInicial();
+          state = { ...base, ...importado, isAdmin: false };
+          state.clavesTarjetas = { ...CLAVES_TARJETAS, ...(state.clavesTarjetas || {}) };
+          state.limpieza = normalizarLimpieza(state.limpieza, state.clavesTarjetas);
+          registrarBitacora(`Cargó respaldo JSON (${file.name}).`);
+          await saveState();
+          renderLimpieza();
+          renderLista();
+          renderVentas();
+          renderQuejas();
+          alert("Respaldo restaurado correctamente.");
+        } catch {
+          alert("Archivo de respaldo no válido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnRestaurarClavesFabrica").addEventListener("click", async () => {
+      if (!creadorActivo) return;
+      state.adminPass = ADMIN_PASS_DEFAULT;
+      state.clavesTarjetas = { ...CLAVES_TARJETAS };
+      state.limpieza.fichas.forEach(f => {
+        f.clave = state.clavesTarjetas[f.nombre] || f.clave;
+      });
+      registrarBitacora("Restauró claves de administrador y tarjetas a valores base.");
+      await saveState();
+      renderLimpieza();
+      alert("Claves de administrador y tarjetas restauradas.");
+    });
+
+    document.getElementById("btnLimpiarBitacora").addEventListener("click", async () => {
+      if (!creadorActivo) return;
+      state.bitacora = [{ texto: "Bitácora limpiada manualmente.", hora: ahoraLegible() }];
+      await saveState();
+      renderBitacora();
+    });
+
+    document.getElementById("btnSalirCreador").addEventListener("click", async () => {
+      creadorActivo = false;
+      document.getElementById("panelCreadorOculto").style.display = "none";
+      registrarBitacora("Salió del modo oculto.");
+      await saveState();
+      actualizarUIAdmin();
+    });
+
+    const vistas = ["limpieza", "lista", "ventas", "quejas", "ayuda"];
+    function mostrarVista(nombreVista) {
+      const tocabaLimpieza = nombreVista === "limpieza";
+      const habilitadaHoy = esDiaLimpieza(hoyISO()) || state.forzarLimpiezaVisible || state.isAdmin || creadorActivo;
+
+      if (tocabaLimpieza && !habilitadaHoy) {
+        nombreVista = "lista";
+      }
+
+      vistas.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("active", v === nombreVista);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) navBtn.classList.toggle("active", v === nombreVista);
+      });
+
+      const navLimp = document.getElementById("nav-limpieza");
+      navLimp.style.display = habilitadaHoy ? "block" : "none";
+    }
+
+    function autoAbrirLimpiezaEnDiaCorrespondiente() {
+      const hoy = hoyISO();
+      const habilitadaHoy = esDiaLimpieza(hoy) || state.forzarLimpiezaVisible;
+      document.getElementById("nav-limpieza").style.display = habilitadaHoy ? "block" : "none";
+      if (esDiaLimpieza(hoy)) {
+        mostrarVista("limpieza");
+      } else {
+        mostrarVista("lista");
+      }
+    }
+
+    function actualizarEstadoFichaLimpieza(ficha) {
+      ficha.participa = ficha.turno === "Manana" || ficha.turno === "Tarde";
+      if (!ficha.participa) {
+        ficha.estado = "descanso";
+        return;
+      }
+      const todosConFoto = ficha.puntos.every(p => p.fotos && p.fotos.length > 0);
+      const algunoConFoto = ficha.puntos.some(p => p.fotos && p.fotos.length > 0);
+      if (todosConFoto) ficha.estado = "verde";
+      else if (algunoConFoto) ficha.estado = "pendiente";
+      else ficha.estado = "rojo";
+    }
+
+    function tieneAccesoTarjeta(ficha) {
+      return Boolean(state.isAdmin || creadorActivo || state.limpieza.desbloqueadas[ficha.nombre]);
+    }
+
+    function renderPanelClavesAdmin() {
+      const panel = document.getElementById("panelClavesAdmin");
+      const mostrar = state.isAdmin || creadorActivo;
+      panel.style.display = mostrar ? "block" : "none";
+      if (!mostrar) return;
+
+      const cont = document.getElementById("listaClavesAdmin");
+      cont.innerHTML = CAJEROS.map(nombre => {
+        const ficha = state.limpieza.fichas.find(f => f.nombre === nombre);
+        const claveActual = (ficha && ficha.clave) || state.clavesTarjetas[nombre] || "1234";
+        return `
+          <div class="clave-item">
+            <label for="clave-input-${nombre}">${nombre}</label>
+            <input type="text" id="clave-input-${nombre}" data-clave-cajero="${nombre}" value="${claveActual}" maxlength="12" placeholder="Nueva clave" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("btnGuardarClavesTarjetas").addEventListener("click", async () => {
+      if (!state.isAdmin && !creadorActivo) return;
+      document.querySelectorAll("[data-clave-cajero]").forEach(inp => {
+        const nombre = inp.dataset.claveCajero;
+        const nuevaClave = inp.value.trim();
+        if (nuevaClave) {
+          state.clavesTarjetas[nombre] = nuevaClave;
+          const ficha = state.limpieza.fichas.find(f => f.nombre === nombre);
+          if (ficha) ficha.clave = nuevaClave;
+        }
+      });
+      registrarBitacora("Actualizó contraseñas de tarjetas de limpieza.");
+      await saveState();
+      renderLimpieza();
+      alert("Contraseñas de tarjetas guardadas.");
+    });
+
+    function renderChatLimpieza() {
+      const box = document.getElementById("chatLimpiezaLista");
+      const msgs = state.limpieza.mensajes || [];
+      if (!msgs.length) {
+        box.innerHTML = `<div class="meta-small">Sin avisos o recados todavía.</div>`;
+        return;
+      }
+      box.innerHTML = msgs.map(m => `
+        <div class="chat-msg ${m.esAdmin ? "admin-msg" : ""}">
+          <div class="chat-meta">
+            <strong>${m.autor}${m.esAdmin ? " · ADMIN" : ""}</strong>
+            <span>${m.hora}</span>
+          </div>
+          <div>${m.texto}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function actualizarBannerMotivador(activos, verde) {
+      const txt = document.getElementById("textoMotivadorLimpieza");
+      const minsTranscurridos = Math.max(1, Math.floor((Date.now() - (state.limpieza.inicioJornadaMs || Date.now())) / 60000));
+      if (activos > 0 && verde === activos) {
+        txt.textContent = `¡Listo! Los ${activos} participantes completaron su limpieza (tiempo transcurrido: ${minsTranscurridos} min).`;
+      } else {
+        const pendientes = Math.max(0, activos - verde);
+        txt.textContent = `Avance: ${verde}/${activos} completos · Faltan ${pendientes} · Tiempo en curso: ${minsTranscurridos} min. ¡A darle para cerrar en verde!`;
+      }
+    }
+
+    function renderLimpieza() {
+      const hoy = hoyISO();
+      const esHoyLimpieza = esDiaLimpieza(hoy);
+      const aviso = document.getElementById("limpiezaDiaAviso");
+
+      if (!esHoyLimpieza && (state.isAdmin || creadorActivo)) {
+        aviso.style.display = "block";
+        aviso.textContent = "Hoy no es miércoles ni domingo, pero estás viendo Limpieza en modo de control.";
+      } else {
+        aviso.style.display = "none";
+      }
+
+      document.getElementById("toolbarLimpiezaAdmin").style.display = (state.isAdmin || creadorActivo) ? "flex" : "none";
+      renderPanelClavesAdmin();
+
+      const fichas = state.limpieza.fichas;
+      let activos = 0, verde = 0, rojo = 0, pendiente = 0, fuera = 0;
+
+      fichas.forEach(f => {
+        actualizarEstadoFichaLimpieza(f);
+        if (!f.participa || f.turno === "Noche" || f.turno === "Descanso") {
+          fuera++;
+        } else {
+          activos++;
+          if (f.estado === "verde") verde++;
+          else if (f.estado === "pendiente") pendiente++;
+          else rojo++;
+        }
+      });
+
+      document.getElementById("limpiezaResumenTexto").textContent = `${verde} / ${activos} listos · ${fuera} no les toca hoy`;
+      document.getElementById("limpVerde").textContent = verde;
+      document.getElementById("limpRojo").textContent = rojo;
+      document.getElementById("limpPendiente").textContent = pendiente;
+      document.getElementById("limpFuera").textContent = fuera;
+      actualizarBannerMotivador(activos, verde);
+
+      const grid = document.getElementById("gridLimpieza");
+      grid.innerHTML = "";
+
+      fichas.forEach(f => {
+        const card = document.createElement("div");
+        const claseEstado = !f.participa ? "estado-descanso" : `estado-${f.estado}`;
+        card.className = `ficha ${claseEstado}`;
+
+        const badgeTexto = !f.participa
+          ? (f.turno === "Noche" ? "NO LIMPIA (NOCHE)" : "DESCANSO · NO TOCA")
+          : f.estado === "verde" ? "COMPLETO · VERDE"
+          : f.estado === "pendiente" ? "FALTAN FOTOS"
+          : "SIN EVIDENCIA · ROJO";
+
+        const badgeClase = !f.participa ? "badge-descanso" : `badge-${f.estado}`;
+        const puntosListos = f.puntos.filter(p => p.fotos && p.fotos.length > 0).length;
+        const desbloqueada = tieneAccesoTarjeta(f);
+
+        card.innerHTML = `
+          <div class="ficha-top">
+            <strong style="font-size:1.06rem;">${f.nombre}</strong>
+            <span class="badge ${badgeClase}">${badgeTexto}</span>
+          </div>
+          <div class="ficha-actions" style="margin-top:8px;">
+            <button type="button" class="btn-sm ${desbloqueada ? "ghost" : "secondary"}" data-toggle-clave="${f.id}">
+              ${desbloqueada ? "Tarjeta desbloqueada (Bloquear)" : "Clave tarjeta (Bloquear/Subir)"}
+            </button>
+          </div>
+          <div class="campos">
+            <select data-limp-turno="${f.id}" ${!desbloqueada ? "disabled" : ""}>
+              <option value="Manana" ${f.turno === "Manana" ? "selected" : ""}>Turno Mañana (Participa)</option>
+              <option value="Tarde" ${f.turno === "Tarde" ? "selected" : ""}>Turno Tarde (Participa)</option>
+              <option value="Noche" ${f.turno === "Noche" ? "selected" : ""}>Turno Noche (No limpia)</option>
+              <option value="Descanso" ${f.turno === "Descanso" ? "selected" : ""}>Descanso (No limpia)</option>
+            </select>
+            ${f.participa ? `
+              <select data-limp-paquete="${f.id}" ${!desbloqueada ? "disabled" : ""}>
+                ${PAQUETES_LIMPIEZA.map(pq => `<option value="${pq.titulo}" ${f.paqueteTitulo === pq.titulo ? "selected" : ""}>${pq.titulo}</option>`).join("")}
+              </select>
+              <div class="status-note">Evidencias completas: ${puntosListos} / ${f.puntos.length} puntos</div>
+              <div class="puntos-lista">
+                ${f.puntos.map((pt, pIdx) => {
+                  const ok = pt.fotos && pt.fotos.length > 0;
+                  return `
+                    <div class="punto-item ${ok ? "listo" : ""}">
+                      <div>
+                        <div class="punto-nombre">${pt.nombre}</div>
+                        <div class="punto-sub">${ok ? `Fotos: ${pt.fotos.length} · ${pt.fotos[pt.fotos.length - 1].hora}` : "Pendiente de foto"}${pt.nota ? " · " + pt.nota : ""}</div>
+                      </div>
+                      <button type="button" class="btn-sm ${ok ? "secondary" : "success"}" data-subir-punto="${f.id}|${pIdx}" ${!desbloqueada ? "disabled" : ""}>${ok ? "+ Foto" : "Foto"}</button>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : `<div class="no-participa-msg">No participa en limpieza hoy (${f.turno}). No cuenta en rojo.</div>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-toggle-clave]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.toggleClave);
+          const ficha = state.limpieza.fichas[id];
+          if (state.limpieza.desbloqueadas[ficha.nombre]) {
+            delete state.limpieza.desbloqueadas[ficha.nombre];
+            registrarBitacora(`Bloqueó tarjeta de limpieza de ${ficha.nombre}.`);
+            await saveState();
+            renderLimpieza();
+          } else {
+            abrirModalClaveTarjeta(ficha);
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-limp-turno]").forEach(sel => {
+        sel.addEventListener("change", async e => {
+          const id = Number(e.target.dataset.limpTurno);
+          const ficha = state.limpieza.fichas[id];
+          if (!tieneAccesoTarjeta(ficha)) return;
+          ficha.turno = e.target.value;
+          actualizarEstadoFichaLimpieza(ficha);
+          registrarBitacora(`Cambió turno de limpieza de ${ficha.nombre} a ${ficha.turno}.`);
+          await saveState();
+          renderLimpieza();
+        });
+      });
+
+      grid.querySelectorAll("[data-limp-paquete]").forEach(sel => {
+        sel.addEventListener("change", async e => {
+          const id = Number(e.target.dataset.limpPaquete);
+          const ficha = state.limpieza.fichas[id];
+          if (!tieneAccesoTarjeta(ficha)) return;
+          const elegido = PAQUETES_LIMPIEZA.find(pq => pq.titulo === e.target.value) || PAQUETES_LIMPIEZA[0];
+          ficha.paqueteTitulo = elegido.titulo;
+          ficha.puntos = crearPuntosDesdePaquete(elegido);
+          actualizarEstadoFichaLimpieza(ficha);
+          registrarBitacora(`Asignó paquete "${elegido.titulo}" a ${ficha.nombre}.`);
+          await saveState();
+          renderLimpieza();
+        });
+      });
+
+      grid.querySelectorAll("[data-subir-punto]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [fId, pId] = btn.dataset.subirPunto.split("|").map(Number);
+          const ficha = state.limpieza.fichas[fId];
+          if (!tieneAccesoTarjeta(ficha)) {
+            abrirModalClaveTarjeta(ficha);
+            return;
+          }
+          abrirModalFoto({ tipo: "limpieza_punto", fichaId: fId, puntoId: pId });
+        });
+      });
+
+      renderChatLimpieza();
+    }
+
+    document.getElementById("btnSonarAviso").addEventListener("click", async () => {
+      reproducirAvisoSonoro("alerta");
+      registrarBitacora("Activó aviso sonoro de limpieza.");
+      await saveState();
+      alert("Aviso sonoro activado: revisa qué áreas siguen pendientes para cerrar a tiempo.");
+    });
+
+    document.getElementById("btnEnviarChatLimpieza").addEventListener("click", async () => {
+      const inp = document.getElementById("chatMensajeInput");
+      const texto = inp.value.trim();
+      if (!texto) return;
+      const autor = document.getElementById("chatRemitente").value;
+      const esAdmin = autor === "Administrador" || state.isAdmin;
+      state.limpieza.mensajes.push({
+        autor,
+        esAdmin,
+        texto,
+        hora: ahoraLegible()
+      });
+      inp.value = "";
+      reproducirAvisoSonoro("alerta");
+      registrarBitacora(`${autor} dijo en recados: "${texto}"`);
+      await saveState();
+      renderChatLimpieza();
+    });
+
+    document.getElementById("btnRotarLimpieza").addEventListener("click", async () => {
+      const activos = state.limpieza.fichas.filter(f => f.participa);
+      if (activos.length > 1) {
+        const paquetes = activos.map(f => ({
+          paqueteTitulo: f.paqueteTitulo,
+          puntos: f.puntos
+        }));
+        paquetes.unshift(paquetes.pop());
+        activos.forEach((f, i) => {
+          f.paqueteTitulo = paquetes[i].paqueteTitulo;
+          f.puntos = paquetes[i].puntos;
+          actualizarEstadoFichaLimpieza(f);
+        });
+        registrarBitacora("Rotó paquetes de limpieza entre los participantes activos.");
+        await saveState();
+        renderLimpieza();
+      }
+    });
+
+    document.getElementById("btnCerrarLimpiezaRojo").addEventListener("click", async () => {
+      state.limpieza.fichas.forEach(f => {
+        if (f.participa) {
+          const todosConFoto = f.puntos.every(p => p.fotos && p.fotos.length > 0);
+          f.estado = todosConFoto ? "verde" : "rojo";
+        }
+      });
+      registrarBitacora("Marcó puntos de limpieza incompletos en rojo.");
+      await saveState();
+      renderLimpieza();
+    });
+
+    document.getElementById("btnReiniciarLimpieza").addEventListener("click", async () => {
+      state.limpieza.fichas.forEach((f, idx) => {
+        if (f.participa) {
+          const paq = PAQUETES_LIMPIEZA.find(pq => pq.titulo === f.paqueteTitulo) || PAQUETES_LIMPIEZA[idx % PAQUETES_LIMPIEZA.length];
+          f.puntos = crearPuntosDesdePaquete(paq);
+          f.estado = "rojo";
+        }
+      });
+      state.limpieza.desbloqueadas = {};
+      state.limpieza.inicioJornadaMs = Date.now();
+      registrarBitacora("Reinició la jornada de limpieza.");
+      await saveState();
+      renderLimpieza();
+    });
+
+    function asegurarDiaLista(fecha) {
+      if (!state.asistencia[fecha]) {
+        state.asistencia[fecha] = { Manana: {}, Tarde: {}, Noche: {} };
+      }
+      ["Manana", "Tarde", "Noche"].forEach(t => {
+        if (!state.asistencia[fecha][t]) state.asistencia[fecha][t] = {};
+        CAJEROS.forEach(nombre => {
+          if (!state.asistencia[fecha][t][nombre]) {
+            state.asistencia[fecha][t][nombre] = {
+              estado: "pendiente",
+              entradaHora: "",
+              salidaHora: "",
+              nota: "",
+              updatedAt: ""
+            };
+          }
+        });
+      });
+    }
+
+    function renderLista() {
+      const fechaInput = document.getElementById("fechaLista");
+      if (!fechaInput.value) fechaInput.value = state.fechaLista || hoyISO();
+      const fecha = fechaInput.value;
+      state.fechaLista = fecha;
+      asegurarDiaLista(fecha);
+
+      ["Manana", "Tarde", "Noche"].forEach(t => {
+        document.getElementById(`tabLista-${t}`).classList.toggle("active", state.horarioLista === t);
+      });
+
+      const countTurno = turno =>
+        CAJEROS.filter(n => state.asistencia[fecha][turno][n].estado === "trabajando").length;
+
+      document.getElementById("cntListaManana").textContent = countTurno("Manana");
+      document.getElementById("cntListaTarde").textContent = countTurno("Tarde");
+      document.getElementById("cntListaNoche").textContent = countTurno("Noche");
+
+      document.getElementById("toolbarListaAdmin").style.display = (state.isAdmin || creadorActivo) ? "flex" : "none";
+
+      const turnoActual = state.horarioLista;
+      const grid = document.getElementById("gridLista");
+      grid.innerHTML = "";
+
+      CAJEROS.forEach(nombre => {
+        const reg = state.asistencia[fecha][turnoActual][nombre];
+        const card = document.createElement("div");
+        const claseEstado =
+          reg.estado === "trabajando" ? "estado-verde" :
+          reg.estado === "descanso" ? "estado-descanso" :
+          reg.estado === "falta" ? "estado-rojo" : "estado-pendiente";
+
+        const badgeTexto =
+          reg.estado === "trabajando" ? "TRABAJÓ" :
+          reg.estado === "descanso" ? "DESCANSO" :
+          reg.estado === "falta" ? "FALTA" : "SIN MARCAR";
+
+        card.className = `ficha ${claseEstado}`;
+        card.innerHTML = `
+          <div class="ficha-top">
+            <strong style="font-size:1.06rem;">${nombre}</strong>
+            <span class="badge ${reg.estado === "trabajando" ? "badge-verde" : reg.estado === "descanso" ? "badge-descanso" : reg.estado === "falta" ? "badge-rojo" : "badge-pendiente"}">${badgeTexto}</span>
+          </div>
+          <div class="meta-small">Fecha: ${fecha} · Horario: ${turnoActual}</div>
+          <div class="campos">
+            <input type="text" data-nota-lista="${nombre}" value="${reg.nota || ""}" placeholder="Nota opcional..." />
+          </div>
+          <div class="meta-small">${reg.entradaHora ? "Entrada: " + reg.entradaHora : "Sin entrada registrada"}</div>
+          <div class="meta-small">${reg.salidaHora ? "Salida: " + reg.salidaHora : "Sin salida registrada"}</div>
+          <div class="ficha-actions">
+            <button type="button" class="success" data-entrada-lista="${nombre}">Entrada</button>
+            <button type="button" class="danger" data-salida-lista="${nombre}">Salida</button>
+            <button type="button" class="secondary" data-descanso-lista="${nombre}">Descanso</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-nota-lista]").forEach(inp => {
+        inp.addEventListener("change", async e => {
+          const n = e.target.dataset.notaLista;
+          state.asistencia[fecha][turnoActual][n].nota = e.target.value;
+          registrarBitacora(`Nota en pase de lista (${n}, ${fecha}, ${turnoActual}): "${e.target.value}"`);
+          await saveState();
+        });
+      });
+
+      grid.querySelectorAll("[data-entrada-lista]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = btn.dataset.entradaLista;
+          abrirModalFoto({ tipo: "entrada", nombre: n, fecha });
+        });
+      });
+
+      grid.querySelectorAll("[data-salida-lista]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const n = btn.dataset.salidaLista;
+          const reg = state.asistencia[fecha][turnoActual][n];
+          reg.salidaHora = ahoraLegible();
+          reg.updatedAt = ahoraLegible();
+          registrarBitacora(`Marcó SALIDA para ${n} (${fecha} · ${turnoActual}).`);
+          await saveState();
+          renderLista();
+        });
+      });
+
+      grid.querySelectorAll("[data-descanso-lista]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const n = btn.dataset.descansoLista;
+          const reg = state.asistencia[fecha][turnoActual][n];
+          reg.estado = "descanso";
+          reg.updatedAt = ahoraLegible();
+          registrarBitacora(`Marcó DESCANSO para ${n} (${fecha} · ${turnoActual}).`);
+          await saveState();
+          renderLista();
+        });
+      });
+    }
+
+    ["Manana", "Tarde", "Noche"].forEach(t => {
+      document.getElementById(`tabLista-${t}`).addEventListener("click", () => {
+        state.horarioLista = t;
+        renderLista();
+      });
+    });
+
+    document.getElementById("fechaLista").addEventListener("change", renderLista);
+
+    document.getElementById("btnCorteMedianoche").addEventListener("click", async () => {
+      const fecha = document.getElementById("fechaLista").value || hoyISO();
+      asegurarDiaLista(fecha);
+      CAJEROS.forEach(nombre => {
+        const nocheReg = state.asistencia[fecha].Noche[nombre];
+        if (nocheReg.estado === "pendiente") {
+          nocheReg.estado = "trabajando";
+          nocheReg.entradaHora = nocheReg.entradaHora || `Auto ciclo (${ahoraLegible()})`;
+          nocheReg.updatedAt = ahoraLegible();
+        }
+      });
+      registrarBitacora(`Ejecutó corte/ciclo en pase de lista (${fecha}).`);
+      await saveState();
+      renderLista();
+      alert("Corte/ciclo aplicado: el turno de Noche quedó registrado en automático como asistencia.");
+    });
+
+    document.getElementById("btnCerrarHorarioAdmin").addEventListener("click", async () => {
+      if (!state.isAdmin && !creadorActivo) return;
+      const fecha = document.getElementById("fechaLista").value || hoyISO();
+      const turno = state.horarioLista;
+      asegurarDiaLista(fecha);
+      CAJEROS.forEach(nombre => {
+        const reg = state.asistencia[fecha][turno][nombre];
+        if (reg.estado === "pendiente") {
+          reg.estado = "falta";
+          reg.updatedAt = ahoraLegible();
+        }
+      });
+      registrarBitacora(`Cerró horario ${turno} del día ${fecha} (pendientes marcados como falta).`);
+      await saveState();
+      renderLista();
+    });
+
+    function obtenerBloquesDelMes(yearMonth) {
+      const [y, m] = yearMonth.split("-").map(Number);
+      const ultimoDia = new Date(y, m, 0).getDate();
+      const bloques = [];
+      let inicio = 1;
+      let idx = 1;
+      while (inicio <= ultimoDia) {
+        const fin = Math.min(inicio + 6, ultimoDia);
+        const fechas = [];
+        for (let d = inicio; d <= fin; d++) {
+          const dd = String(d).padStart(2, "0");
+          const mm = String(m).padStart(2, "0");
+          fechas.push(`${y}-${mm}-${dd}`);
+        }
+        bloques.push({
+          idx,
+          label: `Bloque ${idx}: días ${inicio} al ${fin}`,
+          fechas
+        });
+        inicio = fin + 1;
+        idx++;
+      }
+      return bloques;
+    }
+
+    function getVentaDia(fecha, nombre) {
+      if (!state.ventas[fecha] || !state.ventas[fecha][nombre]) {
+        return { vendido: 0, meta: 6, descanso: false };
+      }
+      return state.ventas[fecha][nombre];
+    }
+
+    function renderVentas() {
+      const mesInp = document.getElementById("mesVentas");
+      if (!mesInp.value) mesInp.value = hoyISO().slice(0, 7);
+      const ym = mesInp.value;
+
+      const capFechaInp = document.getElementById("fechaCapturaVentas");
+      if (!capFechaInp.value) capFechaInp.value = hoyISO();
+      const fechaCap = capFechaInp.value;
+
+      document.getElementById("panelCapturaVentasAdmin").style.display = (state.isAdmin || creadorActivo) ? "block" : "none";
+
+      const bloques = obtenerBloquesDelMes(ym);
+      const selBloque = document.getElementById("selectBloqueMes");
+      const valorPrevio = selBloque.value;
+      selBloque.innerHTML = bloques.map(b => `<option value="${b.idx}">${b.label}</option>`).join("");
+      if (valorPrevio && bloques.some(b => String(b.idx) === valorPrevio)) {
+        selBloque.value = valorPrevio;
+      }
+      const bloqueActual = bloques.find(b => String(b.idx) === selBloque.value) || bloques[0];
+      document.getElementById("rangoBloqueTexto").textContent = `Mes ${ym} · ${bloqueActual.label}`;
+
+      let totalMes = 0, metaMes = 0;
+      const acumPorCajero = {};
+      CAJEROS.forEach(n => { acumPorCajero[n] = { vendido: 0, meta: 0 }; });
+
+      const [y, m] = ym.split("-").map(Number);
+      const ultimoDia = new Date(y, m, 0).getDate();
+      for (let d = 1; d <= ultimoDia; d++) {
+        const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        CAJEROS.forEach(n => {
+          const item = getVentaDia(iso, n);
+          const v = Number(item.vendido || 0);
+          const mt = item.descanso ? 0 : Number(item.meta || 0);
+          totalMes += v;
+          metaMes += mt;
+          acumPorCajero[n].vendido += v;
+          acumPorCajero[n].meta += mt;
+        });
+      }
+
+      const difMes = totalMes - metaMes;
+      document.getElementById("totalVentasMes").textContent = totalMes;
+      document.getElementById("totalMetaMes").textContent = metaMes;
+      const difEl = document.getElementById("totalDifMes");
+      difEl.textContent = difMes > 0 ? `+${difMes}` : difMes;
+      difEl.style.color = difMes >= 0 ? "#4ade80" : "#f87171";
+
+      const thead = document.getElementById("theadBloqueVentas");
+      thead.innerHTML = `
+        <th>Cajero</th>
+        ${bloqueActual.fechas.map(f => `<th>${f.slice(8)}</th>`).join("")}
+        <th>Global</th>
+        <th>Meta</th>
+        <th>Faltan/Sobran</th>
+      `;
+
+      const tbody = document.getElementById("tbodyBloqueVentas");
+      tbody.innerHTML = "";
+      CAJEROS.forEach(n => {
+        let sumV = 0, sumM = 0;
+        const celdasDias = bloqueActual.fechas.map(f => {
+          const it = getVentaDia(f, n);
+          const v = Number(it.vendido || 0);
+          const mt = it.descanso ? 0 : Number(it.meta || 0);
+          sumV += v;
+          sumM += mt;
+          return `<td>${it.descanso ? "DESC" : v}</td>`;
+        }).join("");
+        const dif = sumV - sumM;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${n}</strong></td>
+          ${celdasDias}
+          <td><strong>${sumV}</strong></td>
+          <td>${sumM}</td>
+          <td style="font-weight:800; color:${dif >= 0 ? "#4ade80" : "#f87171"};">${dif > 0 ? "+" + dif : dif}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const rankList = document.getElementById("listaRankingMes");
+      const ordenados = [...CAJEROS].sort((a, b) => acumPorCajero[b].vendido - acumPorCajero[a].vendido);
+      const maxVenta = Math.max(1, ...ordenados.map(n => acumPorCajero[n].vendido));
+
+      rankList.innerHTML = ordenados.map((n, idx) => {
+        const v = acumPorCajero[n].vendido;
+        const mt = acumPorCajero[n].meta;
+        const dif = v - mt;
+        const pct = Math.min(100, Math.round((v / maxVenta) * 100));
+        return `
+          <div class="ranking-card ${idx === 0 ? "top-1" : ""}">
+            <div style="display:flex; align-items:center; gap:10px; flex:1;">
+              <span class="puesto-pill">${idx + 1}°</span>
+              <div style="flex:1;">
+                <strong>${n}</strong>
+                <div class="meta-small">Meta: ${mt} · Diferencia: <span style="color:${dif >= 0 ? "#4ade80" : "#f87171"}; font-weight:700;">${dif > 0 ? "+" + dif : dif}</span></div>
+                <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;"></div></div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.12rem; font-weight:900; color:#facc15;">${v}</div>
+              <div class="meta-small">aceites</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const capBox = document.getElementById("listaCapturaVentas");
+      capBox.innerHTML = CAJEROS.map(n => {
+        const it = getVentaDia(fechaCap, n);
+        return `
+          <div class="venta-row">
+            <div>
+              <strong>${n}</strong>
+              <div class="meta-small">Fecha: ${fechaCap}</div>
+            </div>
+            <div class="venta-inputs">
+              <label class="meta-small" style="margin:0;">
+                Vendió:
+                <input type="number" min="0" max="500" id="v-cant-${n}" value="${it.vendido}" />
+              </label>
+              <label class="meta-small" style="margin:0;">
+                Meta:
+                <input type="number" min="0" max="500" id="v-meta-${n}" value="${it.meta}" />
+              </label>
+              <label class="meta-small" style="margin:0; display:flex; align-items:center; gap:4px; cursor:pointer;">
+                <input type="checkbox" id="v-desc-${n}" ${it.descanso ? "checked" : ""} />
+                Descanso
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("mesVentas").addEventListener("change", renderVentas);
+    document.getElementById("selectBloqueMes").addEventListener("change", renderVentas);
+    document.getElementById("fechaCapturaVentas").addEventListener("change", renderVentas);
+
+    document.getElementById("subtabVentasBloque").addEventListener("click", () => {
+      document.getElementById("subtabVentasBloque").classList.add("active");
+      document.getElementById("subtabVentasRanking").classList.remove("active");
+      document.getElementById("bloqueVentasDias").style.display = "block";
+      document.getElementById("bloqueVentasRanking").style.display = "none";
+    });
+
+    document.getElementById("subtabVentasRanking").addEventListener("click", () => {
+      document.getElementById("subtabVentasRanking").classList.add("active");
+      document.getElementById("subtabVentasBloque").classList.remove("active");
+      document.getElementById("bloqueVentasRanking").style.display = "block";
+      document.getElementById("bloqueVentasDias").style.display = "none";
+    });
+
+    document.getElementById("btnGuardarVentasDia").addEventListener("click", async () => {
+      if (!state.isAdmin && !creadorActivo) return;
+      const fechaCap = document.getElementById("fechaCapturaVentas").value || hoyISO();
+      if (!state.ventas[fechaCap]) state.ventas[fechaCap] = {};
+      CAJEROS.forEach(n => {
+        const vendido = Number(document.getElementById(`v-cant-${n}`).value || 0);
+        const meta = Number(document.getElementById(`v-meta-${n}`).value || 0);
+        const descanso = document.getElementById(`v-desc-${n}`).checked;
+        state.ventas[fechaCap][n] = { vendido, meta, descanso };
+      });
+      registrarBitacora(`Guardó ventas de aceites del día ${fechaCap}.`);
+      await saveState();
+      renderVentas();
+      alert(`Ventas guardadas para ${fechaCap}.`);
+    });
+
+    let fotosQuejaTemp = [];
+    document.getElementById("quejaFotosInput").addEventListener("change", e => {
+      fotosQuejaTemp = [];
+      const prev = document.getElementById("quejaPreview");
+      prev.innerHTML = "";
+      Array.from(e.target.files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          fotosQuejaTemp.push({ data: ev.target.result, hora: ahoraLegible() });
+          const img = document.createElement("img");
+          img.src = ev.target.result;
+          prev.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.getElementById("btnPublicarQueja").addEventListener("click", async () => {
+      const desc = document.getElementById("quejaDesc").value.trim();
+      const area = document.getElementById("quejaArea").value.trim();
+      if (!desc && !area) return alert("Escribe un área o descripción del reporte.");
+      const persona = document.getElementById("quejaPersona").value;
+      const tipo = document.getElementById("quejaTipo").value;
+      state.quejas.unshift({
+        tipo,
+        persona,
+        area: area || "No especificada",
+        desc,
+        fotos: fotosQuejaTemp,
+        fechaHora: ahoraLegible()
+      });
+      registrarBitacora(`Publicó reporte (${tipo}) en "${area || "No especificada"}" (${persona}): "${desc}"`);
+      document.getElementById("quejaDesc").value = "";
+      document.getElementById("quejaArea").value = "";
+      document.getElementById("quejaFotosInput").value = "";
+      document.getElementById("quejaPreview").innerHTML = "";
+      fotosQuejaTemp = [];
+      await saveState();
+      renderQuejas();
+    });
+
+    function renderQuejas() {
+      const box = document.getElementById("listaQuejas");
+      if (!state.quejas.length) {
+        box.innerHTML = `<div class="meta-small">No hay reportes registrados todavía.</div>`;
+        return;
+      }
+      box.innerHTML = state.quejas.map(q => `
+        <div class="summary-box" style="margin-bottom:10px;">
+          <div class="ficha-top">
+            <strong>${q.area} · ${q.persona}</strong>
+            <span class="badge badge-pendiente">${q.tipo.toUpperCase()}</span>
+          </div>
+          <div class="meta-small">${q.fechaHora} · Fotos: ${q.fotos.length}</div>
+          <div style="margin-top:6px; font-size:0.86rem;">${q.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    let fichaPendienteClave = null;
+    function abrirModalClaveTarjeta(ficha) {
+      fichaPendienteClave = ficha;
+      document.getElementById("modalClaveTarjetaTitulo").textContent = `Tarjeta de ${ficha.nombre}`;
+      document.getElementById("inputClaveTarjeta").value = "";
+      document.getElementById("errorClaveTarjeta").textContent = "";
+      document.getElementById("modalClaveTarjeta").classList.add("open");
+    }
+
+    document.getElementById("btnCancelarClaveTarjeta").addEventListener("click", () => {
+      document.getElementById("modalClaveTarjeta").classList.remove("open");
+      fichaPendienteClave = null;
+    });
+
+    document.getElementById("btnConfirmarClaveTarjeta").addEventListener("click", async () => {
+      if (!fichaPendienteClave) return;
+      const val = document.getElementById("inputClaveTarjeta").value.trim();
+      const claveTarjeta = fichaPendienteClave.clave || state.clavesTarjetas[fichaPendienteClave.nombre] || "1234";
+      if (val === claveTarjeta || val === state.adminPass || val === CREATOR_PASS) {
+        state.limpieza.desbloqueadas[fichaPendienteClave.nombre] = true;
+        registrarBitacora(`Desbloqueó tarjeta de limpieza de ${fichaPendienteClave.nombre}.`);
+        document.getElementById("modalClaveTarjeta").classList.remove("open");
+        fichaPendienteClave = null;
+        await saveState();
+        renderLimpieza();
+      } else {
+        registrarBitacora(`Intento fallido de clave en tarjeta de ${fichaPendienteClave.nombre}.`);
+        await saveState();
+        document.getElementById("errorClaveTarjeta").textContent = "Clave incorrecta para esta tarjeta.";
+      }
+    });
+
+    let contextoFoto = null;
+    let fotoDataActual = "";
+
+    function abrirModalFoto(ctx) {
+      contextoFoto = ctx;
+      fotoDataActual = "";
+      const inputCam = document.getElementById("inputFotoArchivo");
+      inputCam.value = "";
+      document.getElementById("inputNotaModal").value = "";
+      const img = document.getElementById("previewFotoModal");
+      img.src = "";
+      img.style.display = "none";
+
+      if (ctx.tipo === "entrada") {
+        document.getElementById("modalFotoTitulo").textContent = `Entrada de ${ctx.nombre} (Foto biométrico)`;
+      } else if (ctx.tipo === "limpieza_punto") {
+        const ficha = state.limpieza.fichas[ctx.fichaId];
+        const punto = ficha.puntos[ctx.puntoId];
+        document.getElementById("modalFotoTitulo").textContent = `${ficha.nombre} — ${punto.nombre}`;
+      } else {
+        document.getElementById("modalFotoTitulo").textContent = "Subir evidencia";
+      }
+
+      document.getElementById("modalFoto").classList.add("open");
+      setTimeout(() => {
+        if (inputCam) inputCam.click();
+      }, 120);
+    }
+
+    document.getElementById("inputFotoArchivo").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        fotoDataActual = ev.target.result;
+        const img = document.getElementById("previewFotoModal");
+        img.src = fotoDataActual;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnCancelarFoto").addEventListener("click", () => {
+      document.getElementById("modalFoto").classList.remove("open");
+      contextoFoto = null;
+    });
+
+    document.getElementById("btnConfirmarFoto").addEventListener("click", async () => {
+      if (!contextoFoto) return;
+      const nota = document.getElementById("inputNotaModal").value.trim();
+
+      if (contextoFoto.tipo === "entrada") {
+        const ahora = new Date();
+        const detectado = detectarTurnoPorHora(ahora) || state.horarioLista;
+        const fecha = contextoFoto.fecha;
+        asegurarDiaLista(fecha);
+        const reg = state.asistencia[fecha][detectado][contextoFoto.nombre];
+        reg.estado = "trabajando";
+        reg.entradaHora = ahoraLegible();
+        if (nota) reg.nota = nota;
+        reg.updatedAt = ahoraLegible();
+        state.horarioLista = detectado;
+        registrarBitacora(`Marcó ENTRADA para ${contextoFoto.nombre} (${fecha} · ${detectado})${nota ? " · Nota: " + nota : ""}.`);
+        await saveState();
+        renderLista();
+      } else if (contextoFoto.tipo === "limpieza_punto") {
+        const ficha = state.limpieza.fichas[contextoFoto.fichaId];
+        const punto = ficha.puntos[contextoFoto.puntoId];
+        if (!fotoDataActual) {
+          alert("Toma o selecciona una foto de evidencia para este punto.");
+          return;
+        }
+        const estadoPrevio = ficha.estado;
+        punto.fotos.push({ data: fotoDataActual, hora: ahoraLegible() });
+        if (nota) punto.nota = nota;
+        actualizarEstadoFichaLimpieza(ficha);
+        if (ficha.estado === "verde" && estadoPrevio !== "verde") {
+          reproducirAvisoSonoro("exito");
+          state.limpieza.mensajes.push({
+            autor: "Sistema",
+            esAdmin: false,
+            texto: `${ficha.nombre} completó todas sus evidencias de ${ficha.paqueteTitulo}.`,
+            hora: ahoraLegible()
+          });
+        }
+        registrarBitacora(`Subió foto de limpieza para ${ficha.nombre} en "${punto.nombre}"${nota ? " · Nota: " + nota : ""}.`);
+        await saveState();
+        renderLimpieza();
+      }
+
+      document.getElementById("modalFoto").classList.remove("open");
+      contextoFoto = null;
+    });
+
+    const adminTag = document.getElementById("adminActiveTag");
+    function actualizarUIAdmin() {
+      adminTag.style.display = state.isAdmin ? "inline-block" : "none";
+      document.getElementById("panelCreadorOculto").style.display = creadorActivo ? "block" : "none";
+      renderBitacora();
+      renderLimpieza();
+      renderLista();
+      renderVentas();
+    }
+
+    function abrirModalAcceso(modo) {
+      modoModalActual = modo;
+      document.getElementById("modalAccesoTitulo").textContent =
+        modo === "creador" ? "Acceso" : "Acceso Administrador";
+      document.getElementById("modalAccesoSub").textContent =
+        modo === "creador"
+          ? "Ingresa la clave para continuar."
+          : "Ingresa la clave de administrador para habilitar acciones administrativas.";
+      document.getElementById("inputClaveAdmin").value = "";
+      document.getElementById("errorClaveAdmin").textContent = "";
+      document.getElementById("modalAdmin").classList.add("open");
+    }
+
+    function bindLongPress(el, cb) {
+      let timer = null;
+      const start = () => {
+        clearTimeout(timer);
+        timer = setTimeout(cb, 750);
+      };
+      const cancel = () => clearTimeout(timer);
+      el.addEventListener("touchstart", start, { passive: true });
+      el.addEventListener("touchend", cancel);
+      el.addEventListener("touchcancel", cancel);
+      el.addEventListener("mousedown", start);
+      el.addEventListener("mouseup", cancel);
+      el.addEventListener("mouseleave", cancel);
+    }
+
+    bindLongPress(document.getElementById("tituloApp"), () => abrirModalAcceso("admin"));
+
+    let toquesSub = 0;
+    let timerSub = null;
+    document.getElementById("subtituloApp").addEventListener("click", () => {
+      toquesSub++;
+      clearTimeout(timerSub);
+      timerSub = setTimeout(() => { toquesSub = 0; }, 1400);
+      if (toquesSub >= 5) {
+        toquesSub = 0;
+        abrirModalAcceso("creador");
+      }
+    });
+
+    adminTag.addEventListener("click", async () => {
+      state.isAdmin = false;
+      registrarBitacora("Salió del modo administrador.");
+      await saveState();
+      autoAbrirLimpiezaEnDiaCorrespondiente();
+      actualizarUIAdmin();
+    });
+
+    document.getElementById("btnCerrarModalAdmin").addEventListener("click", () => {
+      document.getElementById("modalAdmin").classList.remove("open");
+    });
+
+    document.getElementById("btnEntrarAdmin").addEventListener("click", async () => {
+      const val = document.getElementById("inputClaveAdmin").value.trim();
+      if (modoModalActual === "creador") {
+        if (val === CREATOR_PASS) {
+          creadorActivo = true;
+          document.getElementById("modalAdmin").classList.remove("open");
+          registrarBitacora("Entró al modo oculto.");
+          await saveState();
+          actualizarUIAdmin();
+        } else {
+          registrarBitacora("Intento fallido en acceso oculto (activó pantalla negra con cronómetro de broma).");
+          await saveState();
+          document.getElementById("modalAdmin").classList.remove("open");
+          activarPantallaNegraBroma();
+        }
+        return;
+      }
+
+      if (val === state.adminPass) {
+        state.isAdmin = true;
+        document.getElementById("modalAdmin").classList.remove("open");
+        registrarBitacora("Entró al modo administrador.");
+        await saveState();
+        actualizarUIAdmin();
+      } else {
+        registrarBitacora("Intento fallido en acceso administrador.");
+        await saveState();
+        document.getElementById("errorClaveAdmin").textContent = "Contraseña incorrecta.";
+      }
+    });
+
+    document.getElementById("btnVolverDePantallaNegra").addEventListener("click", () => {
+      clearInterval(intervaloBroma);
+      document.getElementById("pantallaNegraOculta").classList.remove("open");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && creadorActivo) {
+        creadorActivo = false;
+        document.getElementById("panelCreadorOculto").style.display = "none";
+      }
+    });
+
+    vistas.forEach(v => {
+      document.getElementById(`nav-${v}`).addEventListener("click", () => mostrarVista(v));
+    });
+
+    setInterval(() => {
+      const activos = state.limpieza.fichas.filter(f => f.participa).length;
+      const verdes = state.limpieza.fichas.filter(f => f.participa && f.estado === "verde").length;
+      actualizarBannerMotivador(activos, verdes);
+    }, 30000);
+
+    renderLimpieza();
+    renderLista();
+    renderVentas();
+    renderQuejas();
+    renderBitacora();
+    autoAbrirLimpiezaEnDiaCorrespondiente();
+    actualizarUIAdmin();
+  </script>
+</body>
+</html>
